@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CineHub - website phim demo chạy trên GitHub Pages." />
+  <title>CineHub - Xem phim online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#home" aria-label="CineHub">
+      <span class="logo-mark">▶</span>
+      <span>Cine<span>Hub</span></span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#home" class="active">Trang chủ</a>
+      <a href="#movies">Phim</a>
+      <a href="#genres">Thể loại</a>
+      <a href="#about">Giới thiệu</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Tìm kiếm">⌕</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+    </div>
+  </header>
+
+  <div class="search-panel" id="searchPanel">
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Tìm tên phim..." autocomplete="off" />
+      <button id="closeSearch" aria-label="Đóng">✕</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="badge">NỔI BẬT</span>
+        <h1>THE LAST HORIZON</h1>
+        <div class="meta">
+          <span>2026</span>
+          <span>•</span>
+          <span>2 giờ 08 phút</span>
+          <span>•</span>
+          <span>Hành động</span>
+        </div>
+        <p>
+          Một phi hành đoàn khám phá tín hiệu bí ẩn ngoài rìa thiên hà,
+          nơi mọi quyết định có thể thay đổi tương lai của loài người.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn primary" onclick="openMovie('The Last Horizon')">▶ Xem ngay</button>
+          <button class="btn secondary" onclick="document.querySelector('#movies').scrollIntoView({behavior:'smooth'})">ⓘ Xem danh sách</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="movies">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">THƯ VIỆN PHIM</p>
+          <h2>Phim nổi bật</h2>
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Tất cả</button>
+          <button class="filter-btn" data-filter="action">Hành động</button>
+          <button class="filter-btn" data-filter="scifi">Viễn tưởng</button>
+          <button class="filter-btn" data-filter="drama">Tâm lý</button>
+        </div>
+      </div>
+
+      <div class="movie-grid" id="movieGrid"></div>
+      <p class="empty-state" id="emptyState">Không tìm thấy phim phù hợp.</p>
+    </section>
+
+    <section class="section genres-section" id="genres">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">KHÁM PHÁ</p>
+          <h2>Thể loại</h2>
+        </div>
+      </div>
+      <div class="genre-grid">
+        <button class="genre-card" data-genre="action"><span>⚡</span>Hành động</button>
+        <button class="genre-card" data-genre="scifi"><span>🚀</span>Viễn tưởng</button>
+        <button class="genre-card" data-genre="drama"><span>🎭</span>Tâm lý</button>
+        <button class="genre-card" data-genre="adventure"><span>🗺️</span>Phiêu lưu</button>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <p class="eyebrow">CINEHUB</p>
+      <h2>Website phim mẫu cho GitHub Pages</h2>
+      <p>
+        Đây là giao diện front-end thuần HTML, CSS và JavaScript.
+        Bạn có thể thay tên phim, mô tả, poster và đường dẫn video bằng nội dung bạn có quyền sử dụng.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo footer-logo"><span class="logo-mark">▶</span><span>Cine<span>Hub</span></span></div>
+    <p>© 2026 CineHub. Demo website.</p>
+  </footer>
+
+  <div class="modal" id="movieModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Đóng">✕</button>
+      <div class="video-placeholder">
+        <div>
+          <span>▶</span>
+          <p>Video demo</p>
+        </div>
+      </div>
+      <h3 id="modalTitle">Tên phim</h3>
+      <p>
+        Bạn có thể thay phần này bằng thẻ <code>&lt;video&gt;</code> hoặc nhúng nguồn video hợp pháp của riêng bạn.
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
